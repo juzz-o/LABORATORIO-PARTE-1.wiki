@@ -26,3 +26,40 @@ El dataset Framingham proviene del Framingham Heart Study, un estudio epidemiol�
 -Expansión de cohortes: con el tiempo, se incluyeron descendientes de los primeros participantes y nuevas cohortes para aumentar el número de datos y diversidad poblacional.
 
 -Construcción del dataset: los datos del CSV corresponden a una de las muestras derivadas de ese seguimiento, donde cada fila representa un individuo y cada columna un factor de riesgo o característica clínica.
+
+2. Análisis exploratorio de datos (EDA)
+
+Realice un EDA completo sobre el dataset:
+
+-Distribuciones de las variables.
+
+* male: variable binaria (0 = mujer, 1 = hombre). La distribución muestra que hay más mujeres que hombres en el dataset.
+
+* age: distribución bastante uniforme entre 30 y 70 años, aunque se ve mayor concentración en los grupos de 40 a 60 años. Esto indica que el estudio se centró en población adulta de mediana edad.
+
+* currentSmoker: binaria. Se observa que hay muchos fumadores en comparación con los no fumadores, lo cual es un factor de riesgo importante para enfermedad cardiovascular.
+
+* cigsPerDay: la mayoría fuma 0 cigarrillos, y hay pequeños grupos en valores específicos (10, 20, 30). Esto sugiere que quienes fuman lo hacen con frecuencias típicas (media cajetilla, una cajetilla, etc.).
+
+* prevalentStroke: binaria, con casi todos los valores en 0. Esto muestra que muy pocos pacientes tuvieron un accidente cerebrovascular previo.
+
+* prevalentHyp: binaria, con más personas sin hipertensión que con hipertensión, aunque sí hay una proporción relevante de hipertensos.
+
+* diabetes: binaria, con la gran mayoría en 0. Esto indica que la diabetes no es tan frecuente en la muestra, pero sí aparece en un grupo reducido.
+
+* totChol (colesterol total): distribución sesgada a la derecha (la mayoría entre 150 y 300 mg/dL). Pocos valores extremos altos.
+
+* sysBP (presión sistólica): distribución con sesgo a la derecha. La mayoría está entre 110 y 150 mmHg, pero algunos pacientes alcanzan hasta 250 mmHg, lo que refleja hipertensión severa en casos puntuales.
+
+* diaBP (presión diastólica): distribución normal centrada cerca de 80 mmHg, con pocos valores muy altos.
+
+* BMI (índice de masa corporal): distribución cercana a normal, centrada entre 25 y 30. Esto indica que la mayoría de pacientes tienen sobrepeso u obesidad ligera.
+
+* heartRate (frecuencia cardíaca): distribución aproximadamente normal, centrada alrededor de 75 lpm. Existen algunos valores extremos bajos y altos.
+
+* glucose: mayoría alrededor de 70–100 mg/dL, pero se observan valores extremos altos (>200 mg/dL), probablemente pacientes diabéticos no controlados.
+
+TenYearCHD (variable objetivo: riesgo de enfermedad coronaria a 10 años): binaria, con más valores en 0 (sin evento) que en 1 (con evento). Esto indica desbalance de clases (casos positivos son mucho menores).
+• Estadísticos descriptivos.
+• Correlaciones entre variables.
+• Relación entre variables predictoras y el target.
