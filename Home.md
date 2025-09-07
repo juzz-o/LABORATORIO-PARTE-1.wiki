@@ -59,7 +59,113 @@ Realice un EDA completo sobre el dataset:
 
 * glucose: mayoría alrededor de 70–100 mg/dL, pero se observan valores extremos altos (>200 mg/dL), probablemente pacientes diabéticos no controlados.
 
-TenYearCHD (variable objetivo: riesgo de enfermedad coronaria a 10 años): binaria, con más valores en 0 (sin evento) que en 1 (con evento). Esto indica desbalance de clases (casos positivos son mucho menores).
-• Estadísticos descriptivos.
-• Correlaciones entre variables.
-• Relación entre variables predictoras y el target.
+* TenYearCHD (variable objetivo: riesgo de enfermedad coronaria a 10 años): binaria, con más valores en 0 (sin evento) que en 1 (con evento). Esto indica desbalance de clases (casos positivos son mucho menores).
+
+- Correlaciones entre variables.
+
+ Matriz de correlación (heatmap)
+
+Se observan correlaciones fuertes/claras entre pares de variables clínicas: por ejemplo sysBP ↔ diaBP (alta correlación positiva), y currentSmoker ↔ cigsPerDay (esperable: los que fuman tienden a más cig/día). También se notan relaciones entre prevalentHyp, sysBP y diaBP (hipertensión relacionada con mayor presión arterial medida). La correlación directa entre varias variables y TenYearCHD no es extremadamente alta en la mayoría de los casos: las variables más asociadas visualmente con TenYearCHD son age, sysBP, prevalentHyp, diaBP y glucose (relación positiva).
+
+ Boxplots por variable vs TenYearCHD (distribuciones por clase)
+
+* Age: La edad es un predictor fuerte (riesgo aumenta con la edad).
+
+* cigsPerDay: fumar importa, pero la variable no es simétrica ni lineal. currentSmoker y cigsPerDay capturan distinto aspecto (binaria vs cantidad).
+
+* totChol: colesterol tiene algunos pacientes con valores extremos; la relación con CHD aquí parece débil/moderada.
+
+* sysBP: alta presión sistólica está asociada a mayor riesgo — es un predictor importante.
+
+* diaBP: similar a sysBP
+
+* BMI: BMI tiene efecto, pero débil en este dataset.
+
+* heartRate: poco informativa sola.
+
+* glucose: hiper-glicemia/diabetes está asociada con riesgo (coincide con correlación con diabetes).
+
+- Relación entre variables predictoras y el target.
+
+* Variables con mayor correlación positiva.
+
+Edad (age): Es la variable con mayor peso (≈ 0.22). Cuanto más edad tiene una persona, mayor es la probabilidad de presentar enfermedad coronaria. Esto tiene mucho sentido clínico, porque la edad es uno de los factores de riesgo más fuertes.
+
+Presión arterial sistólica (sysBP): Correlación alta, segunda en importancia (≈ 0.20). Una presión sistólica elevada aumenta directamente el riesgo cardiovascular (daño vascular, hipertrofia cardíaca, aterosclerosis).
+
+Hipertensión prevalente (prevalentHyp): También con peso considerable (≈ 0.16). Tener diagnóstico de hipertensión previa es un fuerte predictor, lo que refuerza el papel de la presión arterial en el riesgo.
+
+Presión arterial diastólica (diaBP): Correlación positiva moderada (≈ 0.13). Complementa a la presión sistólica: ambas reflejan carga hemodinámica sobre el corazón y los vasos.
+
+Glucosa (glucose): Correlación moderada (≈ 0.12). La hiperglucemia está vinculada con daño endotelial y aterosclerosis, además de que suele reflejar riesgo de diabetes.
+
+Diabetes: Correlación similar a glucosa (≈ 0.10). El diagnóstico de diabetes es reconocido como uno de los principales factores de riesgo cardiovascular.
+
+* Variables con correlación positiva baja
+
+Sexo masculino (male): Ligera correlación (≈ 0.09). Es bien sabido que los hombres tienen mayor riesgo coronario que las mujeres antes de la menopausia.
+
+Tratamiento con fármacos para la presión (BPMeds): Correlación baja (≈ 0.09). Tener medicación antihipertensiva puede indicar que el paciente ya tenía presión alta, aunque también implica cierto control.
+
+Colesterol total (totChol): Correlación baja (≈ 0.08). El colesterol es un factor clásico, pero en este dataset no parece tan determinante como la presión arterial o la edad.
+
+* Variables con correlación muy baja
+
+Índice de masa corporal (BMI): Correlación muy baja (≈ 0.07). Aunque el sobrepeso/obesidad es factor de riesgo, aquí su efecto parece diluido frente a otras variables más directas.
+
+Accidente cerebrovascular previo (prevalentStroke): Correlación baja (≈ 0.06). Tener un ACV previo puede relacionarse con enfermedad vascular general, pero no es el predictor más fuerte de CHD en este dataset.
+
+Número de cigarrillos por día (cigsPerDay): Correlación débil (≈ 0.06). Aunque el tabaquismo es factor de riesgo, aquí la variable no pesa tanto porque hay otros predictores más directos.
+
+Frecuencia cardíaca (heartRate): Correlación muy baja (≈ 0.02). Puede reflejar cierto estado de salud cardiovascular, pero no es un predictor central.
+
+Fumador actual (currentSmoker): Es la menor correlación de todas (≈ 0.02). Llama la atención, porque fumar sí es factor de riesgo, pero en este dataset no muestra un peso alto (quizás por la característica binaria de la clase, esta no tuvo mucho peso en las predicciones).
+
+4. Responda.
+- ¿Cuál modelo tuvo mejor desempeño?
+
+En Test Accuracy, tanto Random Forest como la Deep Neural Net alcanzan 0.8475, siendo los de mejor desempeño. El kNN quedó ligeramente por debajo (0.8333).
+
+- ¿Alguno presentó overfitting o underfitting? ¿Cómo lo detectó?
+
+Random Forest: Tiene Train Accuracy = 1.0 (100%), pero Validation y Test bajan a ~0.84. Esto indica overfitting, ya que memorizó el entrenamiento y perdió capacidad de generalización.
+
+kNN: Train, Val y Test están cercanos (~0.86 → 0.83). No hay una gran brecha, pero las tres métricas son más bajas → leve underfitting, porque no alcanza el mismo nivel de desempeño que los otros modelos.
+
+Deep Neural Net: Train (0.848), Val (0.844) y Test (0.847) están muy cercanos. Buen balance, no hay overfitting ni underfitting significativo.
+
+- ¿Cuál seleccionaría para producción y por qué?
+
+Seleccionaría la Deep Neural Net, porque tiene un desempeño equivalente al Random Forest en validación y prueba pero generaliza mejor, ya que no muestra síntomas de overfitting. Es más robusta y confiable en entornos de producción.
+
+5. Prueba con muestra artificial
+
+- ¿El resultado tiene sentido?
+
+sí. Aunque el paciente presenta factores de riesgo (edad, hipertensión, sobrepeso, tabaquismo), la probabilidad es moderada (42%), no extremadamente alta. Esto refleja que hay riesgo, pero no lo suficiente para que el modelo lo clasifique como positivo (se necesita > 50% para que prediga “1”).
+Es consistente: no es bajo riesgo total, pero tampoco crítico.
+
+- ¿Qué pasaría si modificara una o más variables de la muestra?
+
+Si aumentas factores de riesgo (ej. más edad, colesterol más alto, glucosa en rango de diabetes, fumar más cigarrillos), la probabilidad de riesgo aumentaría y podría pasar de 0 → 1 (positivo).
+
+Si reduces factores de riesgo (ej. dejar de fumar, tener presión arterial normal, bajar IMC a rango saludable, glucosa normal), la probabilidad bajaría por debajo de 0.42, reforzando la predicción de bajo riesgo.
+
+6. Investigue y explique las siguientes estrategias:
+
+-K-Fold Cross Validation.
+
+Divide el dataset en K particiones (folds) del mismo tamaño. Se entrena el modelo K veces, cada vez usando un fold distinto como conjunto de validación y los demás como entrenamiento. El resultado final es el promedio de las métricas de las K ejecuciones.L a ventaja es que usa todo el dataset tanto para entrenar como para validar, lo que da una estimación más estable del desempeño.
+
+-Leave-One-Out Cross Validation (LOOCV).
+
+Es un caso extremo de K-Fold donde K = número de muestras. Se entrena el modelo tantas veces como registros haya, dejando siempre 1 muestra como validación y usando el resto para entrenamiento. El promedio de todos los entrenamientos da la métrica final. La ventaja de este es que usa el máximo posible de datos en cada entrenamiento. Pero tiene una desventaja y es que es muy costoso computacionalmente en datasets grandes.
+
+- ¿Son aplicables estas estrategias al dataset elegido?
+
+Sí, pero con matices, el dataset Framingham tiene ~4200 registros después de limpiar datos. K-Fold CV es totalmente aplicable (ej. K=5 o K=10), porque permite evaluar de forma más confiable los modelos como kNN, Random Forest o DNN sin depender de un solo train/val/test split. LOOCV es teóricamente aplicable, pero poco práctico. Con más de 4000 muestras significaría entrenar el modelo 4000 veces → muy lento, sobre todo con la red neuronal.
+
+- ¿Qué beneficios tendrían frente al esquema de validación tradicional (train/val/test)?
+
+Menos dependencia de una sola partición. En este código se usó un split fijo (70/15/15). Si la división saliera “desbalanceada” (ej. más enfermos en train que en test), el resultado puede estar sesgado. Con K-Fold se reduce ese riesgo porque todas las muestras pasan por entrenamiento y validación.
+
