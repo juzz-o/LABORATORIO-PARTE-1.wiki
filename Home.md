@@ -61,7 +61,7 @@ Realice un EDA completo sobre el dataset:
 
 * TenYearCHD (variable objetivo: riesgo de enfermedad coronaria a 10 años): binaria, con más valores en 0 (sin evento) que en 1 (con evento). Esto indica desbalance de clases (casos positivos son mucho menores).
 
-- Correlaciones entre variables.
+-Correlaciones entre variables.
 
  Matriz de correlación (heatmap)
 
@@ -85,7 +85,7 @@ Se observan correlaciones fuertes/claras entre pares de variables clínicas: por
 
 * glucose: hiper-glicemia/diabetes está asociada con riesgo (coincide con correlación con diabetes).
 
-- Relación entre variables predictoras y el target.
+-Relación entre variables predictoras y el target.
 
 * Variables con mayor correlación positiva.
 
@@ -122,11 +122,12 @@ Frecuencia cardíaca (heartRate): Correlación muy baja (≈ 0.02). Puede reflej
 Fumador actual (currentSmoker): Es la menor correlación de todas (≈ 0.02). Llama la atención, porque fumar sí es factor de riesgo, pero en este dataset no muestra un peso alto (quizás por la característica binaria de la clase, esta no tuvo mucho peso en las predicciones).
 
 4. Responda.
-- ¿Cuál modelo tuvo mejor desempeño?
+
+-¿Cuál modelo tuvo mejor desempeño?
 
 En Test Accuracy, tanto Random Forest como la Deep Neural Net alcanzan 0.8475, siendo los de mejor desempeño. El kNN quedó ligeramente por debajo (0.8333).
 
-- ¿Alguno presentó overfitting o underfitting? ¿Cómo lo detectó?
+-¿Alguno presentó overfitting o underfitting? ¿Cómo lo detectó?
 
 Random Forest: Tiene Train Accuracy = 1.0 (100%), pero Validation y Test bajan a ~0.84. Esto indica overfitting, ya que memorizó el entrenamiento y perdió capacidad de generalización.
 
@@ -134,22 +135,22 @@ kNN: Train, Val y Test están cercanos (~0.86 → 0.83). No hay una gran brecha,
 
 Deep Neural Net: Train (0.848), Val (0.844) y Test (0.847) están muy cercanos. Buen balance, no hay overfitting ni underfitting significativo.
 
-- ¿Cuál seleccionaría para producción y por qué?
+-¿Cuál seleccionaría para producción y por qué?
 
 Seleccionaría la Deep Neural Net, porque tiene un desempeño equivalente al Random Forest en validación y prueba pero generaliza mejor, ya que no muestra síntomas de overfitting. Es más robusta y confiable en entornos de producción.
 
 5. Prueba con muestra artificial
 
-- ¿El resultado tiene sentido?
+-¿El resultado tiene sentido?
 
 sí. Aunque el paciente presenta factores de riesgo (edad, hipertensión, sobrepeso, tabaquismo), la probabilidad es moderada (42%), no extremadamente alta. Esto refleja que hay riesgo, pero no lo suficiente para que el modelo lo clasifique como positivo (se necesita > 50% para que prediga “1”).
 Es consistente: no es bajo riesgo total, pero tampoco crítico.
 
-- ¿Qué pasaría si modificara una o más variables de la muestra?
+-¿Qué pasaría si modificara una o más variables de la muestra?
 
-Si aumentas factores de riesgo (ej. más edad, colesterol más alto, glucosa en rango de diabetes, fumar más cigarrillos), la probabilidad de riesgo aumentaría y podría pasar de 0 → 1 (positivo).
+Si aumento factores de riesgo (ej. más edad, colesterol más alto, glucosa en rango de diabetes, fumar más cigarrillos), la probabilidad de riesgo aumentaría y podría pasar de 0 -> 1 (positivo).
 
-Si reduces factores de riesgo (ej. dejar de fumar, tener presión arterial normal, bajar IMC a rango saludable, glucosa normal), la probabilidad bajaría por debajo de 0.42, reforzando la predicción de bajo riesgo.
+Si reduzco factores de riesgo (ej. dejar de fumar, tener presión arterial normal, bajar IMC a rango saludable, glucosa normal), la probabilidad bajaría por debajo de 0.42, reforzando la predicción de bajo riesgo.
 
 6. Investigue y explique las siguientes estrategias:
 
@@ -161,9 +162,9 @@ Divide el dataset en K particiones (folds) del mismo tamaño. Se entrena el mode
 
 Es un caso extremo de K-Fold donde K = número de muestras. Se entrena el modelo tantas veces como registros haya, dejando siempre 1 muestra como validación y usando el resto para entrenamiento. El promedio de todos los entrenamientos da la métrica final. La ventaja de este es que usa el máximo posible de datos en cada entrenamiento. Pero tiene una desventaja y es que es muy costoso computacionalmente en datasets grandes.
 
-- ¿Son aplicables estas estrategias al dataset elegido?
+-¿Son aplicables estas estrategias al dataset elegido?
 
-Sí, pero con matices, el dataset Framingham tiene ~4200 registros después de limpiar datos. K-Fold CV es totalmente aplicable (ej. K=5 o K=10), porque permite evaluar de forma más confiable los modelos como kNN, Random Forest o DNN sin depender de un solo train/val/test split. LOOCV es teóricamente aplicable, pero poco práctico. Con más de 4000 muestras significaría entrenar el modelo 4000 veces → muy lento, sobre todo con la red neuronal.
+Sí, pero con matices, el dataset Framingham tiene ~4200 registros después de limpiar datos. K-Fold CV es totalmente aplicable (ej. K=5 o K=10), porque permite evaluar de forma más confiable los modelos como kNN, Random Forest o DNN sin depender de un solo train/val/test split. LOOCV es teóricamente aplicable, pero poco práctico. Con más de 4000 muestras significaría entrenar el modelo 4000 veces (muy lento), sobre todo con la red neuronal.
 
 - ¿Qué beneficios tendrían frente al esquema de validación tradicional (train/val/test)?
 
